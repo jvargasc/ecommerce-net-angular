@@ -426,3 +426,7 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Vim temporary swap files
+*.swp
+API/appsettings.json
