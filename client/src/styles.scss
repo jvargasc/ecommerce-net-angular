@@ -15,10 +15,6 @@
   ));
 }
 
-.match-input-height {
-  height: var(--mat-form-field-container-height) !important;
-}
-
 html {
   @include mat.theme((
     color: (
@@ -52,3 +48,21 @@ body {
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+// The course instruction didn't work
+/*
+button.match-input-height {
+  height: var(--mat-form-field-container-height) !important;
+}
+*/
+
+button.match-input-height {
+  height: 56px; // Typical height for outline form fields
+  padding: 0 16px;
+  line-height: 1;
+}
+
+// The course instruction didn't work neither
+.mdc.notched-outline__notch {
+  border-right-style: none !important;
+}
