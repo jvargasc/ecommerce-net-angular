@@ -8,6 +8,7 @@ import { loadingInterceptor } from './core/interceptors/loading-interceptor';
 import { InitService } from './core/services/init.service';
 import { lastValueFrom } from 'rxjs';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
+import { authInterceptor } from './core/interceptors/auth-interceptor';
 
 // For versions previous to Angular 20
 // function initializeApp(InitService: InitService) {
@@ -25,7 +26,11 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(),
-    provideHttpClient(withInterceptors([errorInterceptor, loadingInterceptor])),
+    provideHttpClient(withInterceptors([
+          errorInterceptor,
+          loadingInterceptor,
+          authInterceptor
+        ])),
     // provideAppInitializer(() => initializeApp(inject(InitService))()),
     provideAppInitializer(async () => {
       const initService = inject(InitService);
