@@ -1,6 +1,8 @@
 using Core.Entities;
+using Core.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
-namespace Core.Interfaces;
+namespace Infrastructure.Data;
 
 public class SpecificationEvaluator<T> where T : BaseEntity
 {
@@ -30,6 +32,9 @@ public class SpecificationEvaluator<T> where T : BaseEntity
         {
             query = query.Skip(spec.Skip).Take(spec.Take);
         }
+
+        query = spec.Includes.Aggregate(query, (current, include) => current.Include(include));
+        query = spec.IncludeStrings.Aggregate(query, (current, include) => current.Include(include));
 
         return query;
     }
