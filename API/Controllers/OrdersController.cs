@@ -21,7 +21,7 @@ public class OrdersController(ICartService cartService, IUnitOfWork unit) : Base
 
         if (cart == null) return BadRequest("Cart not found");
 
-        if (cart.PaymentIntenId == null) return BadRequest("No payment intent for this order");
+        if (cart.PaymentIntentId == null) return BadRequest("No payment intent for this order");
 
         var items = new List<OrderItem>();
 
@@ -59,7 +59,7 @@ public class OrdersController(ICartService cartService, IUnitOfWork unit) : Base
             ShippingAddress = orderDto.ShippingAddress,
             Subtotal = items.Sum(x => x.Price * x.Quantity),
             PaymentSummary = orderDto.PaymentSummary,
-            PaymentIntentId = cart.PaymentIntenId,
+            PaymentIntentId = cart.PaymentIntentId,
             BuyerEmail = email
         };
 

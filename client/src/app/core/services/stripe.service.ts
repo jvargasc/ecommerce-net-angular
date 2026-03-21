@@ -106,7 +106,6 @@ export class StripeService {
     const elements = await this.initializeElements();
     const result = await this.elements?.submit();
     if (result?.error) throw new Error(result.error.message);
-
     const clientSecret = this.cartService.cart()?.clientSecret;
 
     if (stripe && clientSecret) {
@@ -120,7 +119,6 @@ export class StripeService {
     } else {
       throw new Error('Unable to load stripe');
     }
-
   }
 
   createOrUpdatePaymentIntent() {

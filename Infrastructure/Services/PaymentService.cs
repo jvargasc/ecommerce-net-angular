@@ -39,7 +39,7 @@ public class PaymentService(IConfiguration config, ICartService cartService,
         var service = new PaymentIntentService();
         PaymentIntent? intent = null;
 
-        if (string.IsNullOrEmpty(cart.PaymentIntenId))
+        if (string.IsNullOrEmpty(cart.PaymentIntentId))
         {
             var options = new PaymentIntentCreateOptions
             {
@@ -50,7 +50,7 @@ public class PaymentService(IConfiguration config, ICartService cartService,
             };
 
             intent = await service.CreateAsync(options);
-            cart.PaymentIntenId = intent.Id;
+            cart.PaymentIntentId = intent.Id;
             cart.ClientSecret = intent.ClientSecret;
         }
         else
@@ -60,7 +60,7 @@ public class PaymentService(IConfiguration config, ICartService cartService,
                 Amount = (long)cart.Items.Sum(x => x.Quantity * (x.Price * 100))
                     + (long)shippingPrice * 100
             };
-            intent = await service.UpdateAsync(cart.PaymentIntenId, options);
+            intent = await service.UpdateAsync(cart.PaymentIntentId, options);
         }
 
         await cartService.SetCartAsync(cart);
