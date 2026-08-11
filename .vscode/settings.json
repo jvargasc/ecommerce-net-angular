@@ -1,0 +1,7 @@
+{
+  "containers.orchestratorClient": "",
+  "files.exclude": {
+    "**/bin": false,
+    "**/obj": false
+  }
+}
