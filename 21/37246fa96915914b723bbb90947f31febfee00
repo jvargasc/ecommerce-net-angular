@@ -1,0 +1,31 @@
+API/appsettings.Development.json
+  h_4f04f6910d9667 10
+client/src/app/features/cart/cart.component.ts
+  h_4f04f6910d9667 6,19,21-25
+.github/workflows/master_skinet-course.yml
+  h_4f04f6910d9667 1-78
+client/src/app/features/shop/shop.component.html
+  h_4f04f6910d9667 1,21-30,32-33,46,53,57-61,65-71
+  h_4f04f6910d9667 2-14,16-19,31,34-35,37-45,49-52,56,62-64
+client/src/app/shared/components/empty-state/empty-state.component.html
+  h_4f04f6910d9667 1,4-7,9
+  h_4f04f6910d9667 2-3
+client/src/app/features/shop/shop.component.ts
+  h_4f04f6910d9667 18,32-33,67-71
+client/src/app/features/cart/cart.component.html
+  h_4f04f6910d9667 8-10,15-18
+  h_4f04f6910d9667 3-7,11,14,19
+client/src/app/shared/components/empty-state/empty-state.component.ts
+  h_4f04f6910d9667 1,5,17-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "2137246fa96915914b723bbb90947f31febfee00",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
