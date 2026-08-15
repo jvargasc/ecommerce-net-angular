@@ -86,19 +86,10 @@ public class PaymentsController(IPaymentService paymentService,
                 await Task.Delay(2000);
             }
 
-            if (order == null)
-            {
-                logger.LogWarning(
-                    "Order not found for payment intent {PaymentIntentId} after retries",
-                    intent.Id);
-                return;
-            }
+            var orderTotalInCents = (long)Math.Round(order.GetTotal() * 100,
+                MidpointRounding.AwayFromZero);
 
-            logger.LogInformation(
-                "Order {OrderId} found for payment intent {PaymentIntentId}",
-                order.Id, intent.Id);
-
-            if ((long)order.GetTotal() * 100 != intent.Amount)
+            if (orderTotalInCents != intent.Amount)
             {
                 order.Status = OrderStatus.PaymentMismatch;
             }
@@ -106,6 +97,7 @@ public class PaymentsController(IPaymentService paymentService,
             {
                 order.Status = OrderStatus.PaymentReceived;
             }
+
 
             await unit.Complete();
 
