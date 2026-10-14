@@ -104,8 +104,17 @@ export class CheckoutComponent implements OnInit, OnDestroy {
 
   async onStepChange(event: StepperSelectionEvent) {
     if (event.selectedIndex === 1) {
-      const address = await this.getAddressFromStripeAddress() as Address;
-      address && firstValueFrom(this.accountService.updateAddress(address));
+      if (this.saveAddress) {
+        const address = await this.getAddressFromStripeAddress() as Address;
+        if (address) {
+          try {
+            await firstValueFrom(this.accountService.updateAddress(address));
+          } catch (error: any) {
+            console.error('Failed to save default address', error);
+            this.snackBar.error(error?.error?.title || 'Failed to save default address');
+          }
+        }
+      }
     }
     if (event.selectedIndex === 2) {
       await firstValueFrom(this.stripeService.createOrUpdatePaymentIntent());
@@ -119,18 +128,16 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     this.loading = true;
     try {
       if (this.confirmationToken) {
+        const order = await this.createOrderModel();
+        const orderResult = await firstValueFrom(this.orderService.createOrder(order));
+        if (!orderResult) throw new Error('Order creation failed');
+
         const result = await this.stripeService.confirmPayment(this.confirmationToken!);
         if (result.paymentIntent?.status === 'succeeded') {
-          const order = await this.createOrderModel();
-          const orderResult = await firstValueFrom(this.orderService.createOrder(order));
-          if (orderResult) {
-            this.orderService.orderComplete = true;
-            this.cartService.deleteCart();
-            this.cartService.selectedDelivery.set(null);
-            this.router.navigateByUrl('/checkout/success');
-          } else {
-            throw new Error('Order creation failed');
-          }
+          this.orderService.orderComplete = true;
+          this.cartService.deleteCart();
+          this.cartService.selectedDelivery.set(null);
+          this.router.navigateByUrl('/checkout/success');
         } else if(result.error) {
           throw new Error(result.error.message);
         } else {
