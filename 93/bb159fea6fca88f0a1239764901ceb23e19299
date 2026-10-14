@@ -1,0 +1,105 @@
+Core/Interfaces/IDtoConvertible.cs
+  h_4f04f6910d9667 1-6
+client/src/app/features/orders/order-detailed/order-detailed.component.ts
+  h_4f04f6910d9667 3,10-12,23,31-33,35,41-46,50-55
+  h_4f04f6910d9667 7
+client/src/app/layout/header/header.component.html
+  h_4f04f6910d9667 10
+  h_4f04f6910d9667 24-27,29-30,37
+Core/Specifications/OrderSpecParams.cs
+  h_4f04f6910d9667 1-6
+client/src/app/core/services/dialog.service.ts
+  h_4f04f6910d9667 1-21
+client/src/app/app.routes.ts
+  h_4f04f6910d9667 2,19,36
+Core/Specifications/ProductSpecParams.cs
+  h_4f04f6910d9667 3
+client/src/app/core/guards/admin-guard.ts
+  h_4f04f6910d9667 1-19
+Infrastructure/Services/PaymentService.cs
+  h_4f04f6910d9667 10-15,17-18,20-21,48-60
+  h_4f04f6910d9667 8,22-23
+Infrastructure/Migrations/20260816142231_RolesAdded.cs
+  h_4f04f6910d9667 2-39
+  h_4f04f6910d9667 1
+client/src/app/features/admin/admin.component.ts
+  h_4f04f6910d9667 1,3-31,33-91
+  s_1a3f82b791bc72::t_28cd0309918691 2
+  s_1a3f82b791bc72::t_945a66c488ecb2 32
+Core/Interfaces/IPaymentService.cs
+  h_4f04f6910d9667 8
+client/src/app/shared/components/confirmation-dialog/confirmation-dialog.component.html
+  h_4f04f6910d9667 1-8
+client/src/app/shared/directives/is-admin-directive.ts
+  h_4f04f6910d9667 1-22
+client/src/app/features/admin/admin.component.html
+  h_4f04f6910d9667 1-88
+client/src/app/shared/models/users.ts
+  h_4f04f6910d9667 6
+Core/Specifications/OrderSpecification.cs
+  h_4f04f6910d9667 26-49
+client/src/app/core/services/account.service.ts
+  h_4f04f6910d9667 1,17-20
+Infrastructure/Data/StoreContextSeed.cs
+  h_4f04f6910d9667 4,10,13-23
+client/src/app/core/services/admin.service.ts
+  h_4f04f6910d9667 1-29,31-33
+  s_1a3f82b791bc72::t_368cec97532f14 30
+Core/Entities/OrderAggregate/Order.cs
+  h_4f04f6910d9667 1-2,5
+API/Controllers/ProductsController.cs
+  h_4f04f6910d9667 4,31,45,62
+client/src/app/layout/header/header.component.ts
+  h_4f04f6910d9667 12,24-25
+Core/Specifications/PaginParams.cs
+  h_4f04f6910d9667 1-15
+API/Program.cs
+  h_4f04f6910d9667 7,31,34,36,69,71
+  h_4f04f6910d9667 33,35
+API/Controllers/AccountController.cs
+  h_4f04f6910d9667 1,61-62
+API/Controllers/BaseApiController.cs
+  h_4f04f6910d9667 23-37
+  h_4f04f6910d9667 13
+Infrastructure/Config/RoleConfiguration.cs
+  h_4f04f6910d9667 1-16
+API/Controllers/BuggyController.cs
+  h_4f04f6910d9667 50-71
+API/Controllers/AdminController.cs
+  h_4f04f6910d9667 1-61
+Core/Entities/OrderAggregate/OrderStatus.cs
+  h_4f04f6910d9667 8-9
+client/src/app/core/interceptors/error-interceptor.ts
+  h_4f04f6910d9667 29-31
+client/src/app/shared/models/orderParams.ts
+  h_4f04f6910d9667 1-5
+client/src/app/features/orders/order-detailed/order-detailed.component.html
+  h_4f04f6910d9667 6
+client/src/app/shared/components/confirmation-dialog/confirmation-dialog.component.ts
+  h_4f04f6910d9667 1-24
+Infrastructure/Migrations/20260816142231_RolesAdded.Designer.cs
+  h_4f04f6910d9667 1-602
+Infrastructure/Migrations/StoreContextModelSnapshot.cs
+  h_4f04f6910d9667 292-305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "93bb159fea6fca88f0a1239764901ceb23e19299",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_1a3f82b791bc72": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "86c3fc9c-d07a-4335-ad74-6c3b087cbfb0",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
