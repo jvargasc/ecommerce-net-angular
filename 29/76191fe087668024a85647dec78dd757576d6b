@@ -1,0 +1,34 @@
+API/Controllers/PaymentsController.cs
+  s_1a3f82b791bc72::t_eb3b09233c8052 103-105,115,124,126-127
+  s_1a3f82b791bc72::t_677ab7b873498b 86-91
+  s_1a3f82b791bc72::t_eee460d87fedd4 81,94
+  s_1a3f82b791bc72::t_bc31bc07e81fe5 27-31,51-52
+  s_1a3f82b791bc72::t_0e5a23bc345be8 137
+  s_1a3f82b791bc72::t_02b1283030e338 53,82,92,95,116,130
+  s_1a3f82b791bc72::t_e1000aa2a8d9f4 83-85
+client/src/app/features/checkout/checkout.component.ts
+  s_1a3f82b791bc72::t_ff361d87da9548 109-116
+  s_1a3f82b791bc72::t_c0a52134798134 107-108,117
+  s_1a3f82b791bc72::t_fda757dcbe736d 131-134,137-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2976191fe087668024a85647dec78dd757576d6b",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_1a3f82b791bc72": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "86c3fc9c-d07a-4335-ad74-6c3b087cbfb0",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
