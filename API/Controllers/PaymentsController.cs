@@ -24,7 +24,11 @@ public class PaymentsController(IPaymentService paymentService,
     {
         var cart = await paymentService.CreateOrUpdatePaymentIntent(cartId);
 
-        if (cart == null) return BadRequest("Problem with your cart");
+        if (cart == null)
+        {
+            logger.LogWarning("CreateOrUpdateIntent: problem with cart {CartId}", cartId);
+            return BadRequest("Problem with your cart");
+        }
 
         return Ok(cart);
     }
@@ -43,6 +47,9 @@ public class PaymentsController(IPaymentService paymentService,
         try
         {
             var stripeEvent = ConstructStripeEvent(json);
+
+            logger.LogInformation("StripeWebhook received event {EventType} ({EventId})",
+                stripeEvent.Type, stripeEvent.Id);
 
             if (stripeEvent.Data.Object is not PaymentIntent intent)
             {
@@ -71,19 +78,21 @@ public class PaymentsController(IPaymentService paymentService,
         {
             var spec = new OrderSpecification(intent.Id, true);
 
-            Order? order = null;
-            // Retry up to 5 times with 2-second intervals (10s total)
-            for (int i = 0; i < 5; i++)
+            var order = await unit.Repository<Order>().GetEntityWithSpec(spec);
+
+            // The Order is created before confirming payment with Stripe (see checkout.component.ts),
+            // so it should already exist by the time this webhook fires. If it's still missing, we log
+            // and return Ok() rather than throw, which tells Stripe delivery succeeded and stops retries.
+            //
+            // The instructor's version (skinet-2024) throws here instead:
+            //   var order = await unit.Repository<Order>().GetEntityWithSpec(spec)
+            //       ?? throw new Exception("Order not found");
+            // That 500s back to Stripe, which relies on Stripe's own webhook retry (with backoff) to
+            // find the order on a later attempt - a safety net this version doesn't have.
+            if (order == null)
             {
-                order = await unit.Repository<Order>().GetEntityWithSpec(spec);
-
-                if (order != null) break;
-
-                logger.LogInformation(
-                    "Order not found for payment intent {PaymentIntentId}, attempt {Attempt}",
-                    intent.Id, i + 1);
-
-                await Task.Delay(2000);
+                logger.LogWarning("Order not found for payment intent {PaymentIntentId}", intent.Id);
+                return;
             }
 
             var orderTotalInCents = (long)Math.Round(order.GetTotal() * 100,
@@ -91,6 +100,9 @@ public class PaymentsController(IPaymentService paymentService,
 
             if (orderTotalInCents != intent.Amount)
             {
+                logger.LogWarning(
+                    "Order {OrderId} total mismatch: order total {OrderTotal} cents vs intent amount {IntentAmount} cents",
+                    order.Id, orderTotalInCents, intent.Amount);
                 order.Status = OrderStatus.PaymentMismatch;
             }
             else
@@ -98,8 +110,9 @@ public class PaymentsController(IPaymentService paymentService,
                 order.Status = OrderStatus.PaymentReceived;
             }
 
-
             await unit.Complete();
+
+            logger.LogInformation("Order {OrderId} status updated to {Status}", order.Id, order.Status);
 
             var connectionId = NotificationHub.GetConnectionIdByEmail(order.BuyerEmail);
 
@@ -108,57 +121,20 @@ public class PaymentsController(IPaymentService paymentService,
                 await hubContext.Clients.Client(connectionId)
                     .SendAsync("OrderCompleteNotification", order.ToDto());
             }
+            else
+            {
+                logger.LogWarning("No active SignalR connection found for {BuyerEmail}, notification not sent",
+                    order.BuyerEmail);
+            }
         }
     }
 
-    /*
-        private async Task HandlePaymentIntentSucceeded(PaymentIntent intent)
-        {
-
-            if (intent.Status == "succeeded")
-            {
-                var spec = new OrderSpecification(intent.Id, true);
-
-                // var order = await unit.Repository<Order>().GetEntityWithSpec(spec)
-                //     ?? throw new Exception("Order not found");
-
-                var order = await unit.Repository<Order>().GetEntityWithSpec(spec);
-
-                // Webhook can arrive before order creation; don't fail Stripe delivery.
-                // This is a little derailed from the course material but it was the only way that the webhook would work
-                if (order == null)
-                {
-                    logger.LogWarning("Order not found for payment intent {PaymentIntentId}", intent.Id);
-                    return;
-                }
-                else
-                {
-                    logger.LogInformation("Order {OrderId} found for payment intent {PaymentIntentId}", order.Id, intent.Id);
-                }
-
-                if ((long)order.GetTotal() * 100 != intent.Amount)
-                {
-                    order.Status = OrderStatus.PaymentMismatch;
-                }
-                else
-                {
-                    order.Status = OrderStatus.PaymentReceived;
-                }
-
-                await unit.Complete();
-
-                // TODO: SignalR
-
-            }
-        }
-
-    */
     private Event ConstructStripeEvent(string json)
     {
         try
         {
             return EventUtility.ConstructEvent(json, Request.Headers["Stripe-Signature"],
-                _whSecret);
+                _whSecret, throwOnApiVersionMismatch: false);
         }
         catch (System.Exception ex)
         {
