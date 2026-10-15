@@ -1,0 +1,14 @@
+client/src/environments/environment.development.ts
+  h_4f04f6910d9667 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e1751ac7ea043775249052698e1a7862d3b78034",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
