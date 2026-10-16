@@ -20,7 +20,6 @@ import { CdkAutofill } from '@angular/cdk/text-field';
     CurrencyPipe,
     AddressPipe,
     PaymentCardPipe,
-    CdkAutofill
 ],
   templateUrl: './order-detailed.component.html',
   styleUrl: './order-detailed.component.scss'

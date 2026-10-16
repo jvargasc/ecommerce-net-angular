@@ -20,7 +20,6 @@ import { FormsModule } from '@angular/forms';
     MatInput,
     CurrencyPipe,
     FormsModule,
-    NgIf,
     MatIcon
   ],
   templateUrl: './order-summary.component.html',
