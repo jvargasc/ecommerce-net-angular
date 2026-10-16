@@ -1,0 +1,36 @@
+Infrastructure/Services/ResponseCacheService.cs
+  h_4f04f6910d9667 1-40
+API/RequestHelpers/CacheAttribute.cs
+  h_4f04f6910d9667 1-57
+API/Controllers/ProductsController.cs
+  h_4f04f6910d9667 1,14,33,47-48,65-66,86,95
+client/src/app/features/checkout/routes.ts
+  h_4f04f6910d9667 1-12
+client/src/app/app.routes.ts
+  h_4f04f6910d9667 18-23,27-28
+client/src/app/features/account/routes.ts
+  h_4f04f6910d9667 1-8
+Core/Interfaces/IResponseCacheService.cs
+  h_4f04f6910d9667 1-8
+API/RequestHelpers/InvalidateCache.cs
+  h_4f04f6910d9667 1-21
+API/Program.cs
+  h_4f04f6910d9667 31
+client/src/app/features/orders/routes.ts
+  h_4f04f6910d9667 1-9
+API/wwwroot/3rdpartylicenses.txt
+  h_4f04f6910d9667 2-135
+API/wwwroot/index.html
+  h_4f04f6910d9667 9,11,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "27c85d6938fe3c78cf9b6d31413adb49b54c13e3",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
