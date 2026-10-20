@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 
 import { MatDialog } from "@angular/material/dialog";
 import { MatButton } from '@angular/material/button';
@@ -38,7 +38,7 @@ import { EmptyStateComponent } from '../../shared/components/empty-state/empty-s
 export class ShopComponent implements OnInit {
   private shopService = inject(ShopService);
   private dialogService = inject(MatDialog);
-  products?: Pagination<Product>;
+  products = signal<Pagination<Product> | undefined>(undefined);
   selectedBrands: string[] = [];
   selectedTypes: string[] = [];
   selectedSort: string = 'name';
@@ -52,7 +52,7 @@ export class ShopComponent implements OnInit {
 
   ngOnInit(): void {
     this.shopService.getProducts(this.shopParams).subscribe({
-      next: response => this.products = response,
+      next: response => this.products.set(response),
       error: error => console.log(error),
     });
     this.initializeShop();
@@ -71,7 +71,7 @@ export class ShopComponent implements OnInit {
 
   getProducts() {
     this.shopService.getProducts(this.shopParams).subscribe({
-      next: response => this.products = response,
+      next: response => this.products.set(response),
       error: error => console.log(error)
     })
   }
