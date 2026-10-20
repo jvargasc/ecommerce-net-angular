@@ -1,0 +1,59 @@
+client/src/app/layout/header/header.component.html
+  h_4f04f6910d9667 36
+client/src/app/features/orders/order.component.ts
+  h_4f04f6910d9667 1,19,23
+client/src/app/core/services/busy.service.ts
+  h_4f04f6910d9667 1,7,12,19
+client/src/app/features/orders/order-detailed/order-detailed.component.ts
+  h_4f04f6910d9667 1,33,55-56
+client/src/app/features/shop/product-details/product-details.component.html
+  h_4f04f6910d9667 1,38,43,46
+  h_4f04f6910d9667 2-7,9-10,12,14-18,20-29,31-36,40-42
+client/src/app/features/orders/order.component.html
+  h_4f04f6910d9667 15
+  h_4f04f6910d9667 16-21
+client/src/app/features/test-error/test-error.component.ts
+  h_4f04f6910d9667 2,17,50
+client/src/app/features/shop/shop.component.html
+  h_4f04f6910d9667 1-15,17-20,22-36,38-47,50-54,57-73
+client/package.json
+  h_4f04f6910d9667 40
+client/src/app/features/checkout/checkout.component.html
+  h_4f04f6910d9667 47,51,55
+  h_4f04f6910d9667 56,58
+client/src/app/features/checkout/checkout.component.ts
+  h_4f04f6910d9667 51-52,73-76,80-83,87-90,98,128,130,136,152,159
+  s_1a3f82b791bc72::t_8ef78309004f8f 131
+client/src/app/features/shop/product-details/product-details.component.ts
+  h_4f04f6910d9667 1,33,46,54,63,69
+  h_4f04f6910d9667 55,59
+client/src/app/features/shop/shop.component.ts
+  h_4f04f6910d9667 1,41,55,74
+client/src/app/features/orders/order-detailed/order-detailed.component.html
+  h_4f04f6910d9667 1
+  h_4f04f6910d9667 6
+client/src/app/features/test-error/test-error.component.html
+  h_4f04f6910d9667 9
+  h_4f04f6910d9667 10-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "76ef66e168c4f67c45e53c3d50092f86d9738c1d",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_1a3f82b791bc72": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "86c3fc9c-d07a-4335-ad74-6c3b087cbfb0",
+        "model": "unknown"
+      },
+      "human_author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
