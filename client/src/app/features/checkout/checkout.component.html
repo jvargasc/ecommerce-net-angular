@@ -44,18 +44,18 @@
         </div>
       </mat-step>
       <mat-step label="Confirmation">
-        <app-checkout-review [confirmationToken]="confirmationToken"></app-checkout-review>
+        <app-checkout-review [confirmationToken]="confirmationToken()"></app-checkout-review>
         <div class="flex justify-between mt-6">
           <button matStepperPrevious mat-stroked-button>Back</button>
           <button
-            [disabled]="!confirmationToken || loading"
+            [disabled]="!confirmationToken() || loading()"
             (click)="confirmPayment(stepper)"
             mat-flat-button
           >
-            @if (loading) {
-            <mat-spinner diameter="20"></mat-spinner>
+            @if (loading()) {
+              <mat-spinner diameter="20"></mat-spinner>
             } @else {
-            <span>Pay {{ cartService.totals()?.total | currency }}</span>
+              <span>Pay {{ cartService.totals()?.total | currency }}</span>
             }
           </button>
         </div>

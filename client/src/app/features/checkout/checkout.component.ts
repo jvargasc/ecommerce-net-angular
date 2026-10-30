@@ -48,8 +48,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   completionStatus = signal<{address: boolean, card: boolean, delivery: boolean}>(
     {address: false, card: false, delivery: false}
   );
-  confirmationToken?: ConfirmationToken;
-  loading = false;
+  confirmationToken = signal<ConfirmationToken | undefined>(undefined);
+  loading = signal(false);
 
   constructor() {
     this.handleAddressChange = this.handleAddressChange.bind(this);
@@ -70,24 +70,24 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   }
 
   handleAddressChange = (event: StripeAddressElementChangeEvent) => {
-    this.completionStatus.update(state => {
-      state.address = event.complete;
-      return state;
-    });
+    this.completionStatus.update(state => ({
+      ...state,
+      address: event.complete
+    }));
   }
 
   handlePaymentChange = (event: StripePaymentElementChangeEvent) => {
-    this.completionStatus.update(state => {
-      state.card = event.complete;
-      return state;
-    });
+    this.completionStatus.update(state => ({
+      ...state,
+      card: event.complete
+    }));
   }
 
   handleDeliveryChange(event: boolean) {
-    this.completionStatus.update(state => {
-      state.delivery = event;
-      return state;
-    });
+    this.completionStatus.update(state => ({
+      ...state,
+      delivery: event
+    }));
   }
 
   async getConfirmationToken() {
@@ -95,7 +95,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
       if (Object.values(this.completionStatus()).every(status => status === true)) {
         const result = await this.stripeService.createConfirmationToken();
         if (result.error) throw new Error(result.error.message);
-        this.confirmationToken = result.confirmationToken;
+        this.confirmationToken.set(result.confirmationToken);
       }
     } catch (error: any) {
       this.snackBar.error(error.message);
@@ -125,14 +125,15 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   }
 
   async confirmPayment(stepper: MatStepper) {
-    this.loading = true;
+    this.loading.set(true);
     try {
-      if (this.confirmationToken) {
+      const confirmationToken = this.confirmationToken();
+      if (confirmationToken) {
         const order = await this.createOrderModel();
         const orderResult = await firstValueFrom(this.orderService.createOrder(order));
         if (!orderResult) throw new Error('Order creation failed');
 
-        const result = await this.stripeService.confirmPayment(this.confirmationToken!);
+        const result = await this.stripeService.confirmPayment(confirmationToken!);
         if (result.paymentIntent?.status === 'succeeded') {
           this.orderService.orderComplete = true;
           this.cartService.deleteCart();
@@ -148,14 +149,14 @@ export class CheckoutComponent implements OnInit, OnDestroy {
       this.snackBar.error(error.message || 'Something went wrong');
       stepper.previous();
     } finally {
-      this.loading = false;
+      this.loading.set(false);
     }
   }
 
   private async createOrderModel(): Promise<OrderToCreate> {
     const cart = this.cartService.cart();
     const shippingAddress = await this.getAddressFromStripeAddress() as ShippingAddress
-    const card = this.confirmationToken?.payment_method_preview.card;
+    const card = this.confirmationToken()?.payment_method_preview.card;
 
     if (!cart?.id || !cart?.deliveryMethodId || !card || !shippingAddress) {
       throw new Error('Problem creating order');

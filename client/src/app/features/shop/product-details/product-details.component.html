@@ -1,47 +1,46 @@
-@if (product) {
-<section class="py-8">
-  <div class="max-w-screen-2xl px-4 mx-auto">
-    <div class="grid grid-cols-2 gap-8">
-      <div class="max-w-xl mx-auto">
-        <img class="w-full" src="{{ product.pictureUrl }}" alt="product image" />
-      </div>
+@if (product(); as product) {
+  <section class="py-8">
+    <div class="max-w-screen-2xl px-4 mx-auto">
+      <div class="grid grid-cols-2 gap-8">
+        <div class="max-w-xl mx-auto">
+          <img class="w-full" src="{{ product.pictureUrl }}" alt="product image" />
+        </div>
 
-      <div>
-        <h1 class="text-2xl font-semibold text-gray-900">{{ product.name }}</h1>
+        <div>
+          <h1 class="text-2xl font-semibold text-gray-900">{{ product.name }}</h1>
 
-        <p>You have {{ quantityInCart }} of this item on your cart</p>
+          <p>You have {{ quantityInCart }} of this item on your cart</p>
 
-        <div class="mt-4 items-center gap-4 flex">
-          <p class="text-3xl font-extrabold text-gray-900">
-            {{ product.price | currency }}
+          <div class="mt-4 items-center gap-4 flex">
+            <p class="text-3xl font-extrabold text-gray-900">
+              {{ product.price | currency }}
+            </p>
+          </div>
+
+          <div class="flex gap-4 mt-6 mb-6">
+            <button
+              [disabled]="quantity === quantityInCart"
+              mat-flat-button
+              class="match-input-height"
+              (click)="updateCart()"
+            >
+              <mat-icon>shopping_cart</mat-icon>
+              {{ getButtonText() }}
+            </button>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Quantity</mat-label>
+              <input matInput min="0" [(ngModel)]="quantity" type="number" />
+            </mat-form-field>
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <p class="mt-6 text-gray-500">
+            {{ product.description }}
           </p>
         </div>
-
-        <div class="flex gap-4 mt-6 mb-6">
-          <button
-            [disabled]="quantity === quantityInCart"
-            mat-flat-button
-            class="match-input-height"
-            (click)="updateCart()"
-          >
-            <mat-icon>shopping_cart</mat-icon>
-            {{ getButtonText() }}
-          </button>
-
-          <mat-form-field appearance="fill">
-            <!-- The appereance in the course is outline, but the override solution to the problem didn't work -->
-            <mat-label>Quantity</mat-label>
-            <input matInput min="0" [(ngModel)]="quantity" type="number" />
-          </mat-form-field>
-        </div>
-
-        <mat-divider></mat-divider>
-
-        <p class="mt-6 text-gray-500">
-          {{ product.description }}
-        </p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 }
