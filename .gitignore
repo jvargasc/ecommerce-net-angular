@@ -430,3 +430,9 @@ FodyWeavers.xsd
 # Vim temporary swap files
 *.swp
 API/appsettings.json
+# Local environment and personal Claude Code settings (never commit)
+.env
+.claude/settings.local.json
+
+# .NET build output from scripts/ (dotnet --artifacts-path)
+.artifacts/

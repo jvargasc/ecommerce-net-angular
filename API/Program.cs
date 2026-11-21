@@ -1,4 +1,5 @@
 using API.Middleware;
+using API.RequestHelpers;
 using API.SignalR;
 using Core.Entities;
 using Core.Interfaces;
@@ -6,6 +7,7 @@ using Infrastructure.Data;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -38,11 +40,68 @@ builder.Services.AddIdentityApiEndpoints<AppUser>()
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddSignalR();
 builder.Services.AddScoped<ICouponService, CouponService>();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    // Show defaults such as PageIndex = 1 and PageSize = 6 in the parameter fields.
+    options.ParameterFilter<SwaggerQueryDefaultsFilter>();
+
+    // "Authorize" button: paste the accessToken from POST /api/login (without ?useCookies=true).
+    // AddIdentityApiEndpoints accepts both bearer tokens and the cookie the Angular client uses.
+    var bearerScheme = new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Description = "Call POST /api/login, then paste the accessToken here (no 'Bearer ' prefix).",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
+    };
+    options.AddSecurityDefinition("Bearer", bearerScheme);
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement { [bearerScheme] = [] });
+});
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 app.UseMiddleware<ExceptionMiddleware>();
+
+if (app.Environment.IsDevelopment())
+{
+    // Swagger UI at /swagger (Development only; launchSettings.json opens it on start).
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        // Show the parameter text boxes and Execute button without clicking "Try it out" first.
+        options.EnableTryItOutByDefault();
+
+        // Login panel above the endpoint list: shows the token with a Copy button and authorizes Swagger.
+        var loginPanel = Path.Combine(app.Environment.ContentRootPath, "Swagger", "swagger-login-panel.js");
+        if (File.Exists(loginPanel))
+        {
+            options.HeadContent = $"<script>{File.ReadAllText(loginPanel)}</script>";
+        }
+    });
+
+    // `dotnet run` ignores launchSettings.json "launchBrowser", so open Swagger ourselves.
+    // Only when the launch profile sets OPEN_SWAGGER=true (not in tests, CI or Azure).
+    if (app.Configuration.GetValue<bool>("OPEN_SWAGGER"))
+    {
+        app.Lifetime.ApplicationStarted.Register(() =>
+        {
+            var baseUrl = app.Urls.FirstOrDefault(u => u.StartsWith("https")) ?? app.Urls.FirstOrDefault();
+            if (baseUrl is null) return;
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"{baseUrl}/swagger") { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Could not open the browser for Swagger: {ex.Message}");
+            }
+        });
+    }
+}
 
 app.UseCors(x => x.AllowAnyHeader()
                   .AllowAnyMethod()
@@ -78,3 +137,6 @@ catch (System.Exception ex)
 }
 
 app.Run();
+
+// Exposes the implicit Program class to tests/API.IntegrationTests (WebApplicationFactory<Program>).
+public partial class Program { }

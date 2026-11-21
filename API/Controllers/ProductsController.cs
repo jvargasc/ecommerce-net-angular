@@ -44,7 +44,7 @@ public class ProductsController(IUnitOfWork unit) : BaseApiController
 
         return BadRequest("Problem creating product");
     }
-    
+
     [InvalidateCache("api/products|")]
     [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}")]
@@ -62,7 +62,7 @@ public class ProductsController(IUnitOfWork unit) : BaseApiController
 
         return BadRequest("Problem updating product");
     }
-    
+
     [InvalidateCache("api/products|")]
     [Authorize(Roles = "Admin")]
     [HttpDelete("{id:int}")]
