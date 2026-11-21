@@ -1,0 +1,25 @@
+API/Program.cs
+  s_d2bbcdc353c36a::t_a954f32cf644e3 19-25
+  s_d2bbcdc353c36a::t_4d5eaa95241975 36-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1197da05a47839f011fc094adb13145285ee66ec",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_d2bbcdc353c36a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3bf6a9b-e2b5-48bf-a62c-1b1b5b41e287",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
