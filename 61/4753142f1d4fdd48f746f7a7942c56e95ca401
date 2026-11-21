@@ -1,0 +1,109 @@
+.claude/rules/api-design.md
+  s_df2d655fee9209::t_9f8a0e8ef9687d 1-39
+CLAUDE.md
+  s_d2bbcdc353c36a::t_b4b782580a12b0 25
+  s_df2d655fee9209::t_c3655ae166d7ce 1-24,26-35
+API/Properties/launchSettings.json
+  s_d2bbcdc353c36a::t_b2948bbea4c173 8
+  s_d2bbcdc353c36a::t_7f5a90f4f10c27 9
+  s_d2bbcdc353c36a::t_87eba5f1888eb7 11-12
+API/Program.cs
+  s_d2bbcdc353c36a::t_5f4e86fa4698c7 43,69-72,104
+  s_d2bbcdc353c36a::t_3278d9322fece0 10
+  s_d2bbcdc353c36a::t_0fd06a6f2d34ef 2
+  s_d2bbcdc353c36a::t_ab86e926f0a6a1 44-45,49-62
+  s_d2bbcdc353c36a::t_0cc55d6ece3913 46-48
+  s_df2d655fee9209::t_96bb3aa3ab25cf 105,139-142
+  s_d2bbcdc353c36a::t_316cf892d44fbc 85-103
+  s_d2bbcdc353c36a::t_2296a164a024bb 75-77
+  s_d2bbcdc353c36a::t_c545f9854009ff 73-74,78-84
+scripts/test.ps1
+  s_df2d655fee9209::t_a4b51eed91a068 1-53,56-58
+  s_df2d655fee9209::t_4c5fec5e24b459 54-55
+.claude/skills/verify/SKILL.md
+  s_df2d655fee9209::t_09b3434fac44c6 1-51
+tests/Core.UnitTests/Specifications/ProductSpecificationTests.cs
+  s_df2d655fee9209::t_0325eaa879c97f 1-118
+.claude/settings.json
+  s_d2bbcdc353c36a::t_0431b209e2c66a 3-6
+  s_df2d655fee9209::t_bc09f373e25d31 1-2,7-57
+API/Controllers/ProductsController.cs
+  s_df2d655fee9209::t_77b673c143a630 47,65
+API/API.csproj
+  s_d2bbcdc353c36a::t_17c62b370b051f 15
+tests/API.IntegrationTests/Infrastructure/ApiFactory.cs
+  s_df2d655fee9209::t_d1d94ed67cbde7 1-54
+.env.example
+  s_df2d655fee9209::t_5414fd938f4100 8,11,15-16,18
+  s_df2d655fee9209::t_170797946d0f8d 1-7,9-10,12-14,17
+scripts/test.sh
+  s_df2d655fee9209::t_457c19ec45ffa7 1-59
+tests/API.IntegrationTests/API.IntegrationTests.csproj
+  s_df2d655fee9209::t_040527b17f53b5 1-11,13,16-21,26-28
+  s_df2d655fee9209::t_abddd8ee5dda90 12,14-15,22-25
+tests/Core.UnitTests/Core.UnitTests.csproj
+  s_df2d655fee9209::t_040527b17f53b5 1-20,25
+  s_df2d655fee9209::t_abddd8ee5dda90 21-24
+skinet.sln
+  s_df2d655fee9209::t_abddd8ee5dda90 12-17,64-87,92-95
+tests/API.IntegrationTests/Account/AccountEndpointsTests.cs
+  s_df2d655fee9209::t_db576ebb6b80a7 1-75
+README.md
+  s_df2d655fee9209::t_99692560f4b1a4 39
+  s_df2d655fee9209::t_0a8bdefe35b8ae 1-38,40-103
+tests/Core.UnitTests/Specifications/PaginParamsTests.cs
+  s_df2d655fee9209::t_7b32bb89a90586 1-34
+tests/API.IntegrationTests/Cart/CartEndpointsTests.cs
+  s_df2d655fee9209::t_6f8280ce9d06d3 1-61
+scripts/build.sh
+  s_df2d655fee9209::t_bda0582b311a49 10
+  s_df2d655fee9209::t_294059fc15214c 22-23
+  s_df2d655fee9209::t_1c57e7eb1efd56 1-9,11-21,24-31
+tests/Core.UnitTests/Entities/OrderTests.cs
+  s_df2d655fee9209::t_e18fcdd4e41ffa 1-33
+.gitignore
+  s_df2d655fee9209::t_c23a582d403e9a 432-438
+API/RequestHelpers/SwaggerQueryDefaultsFilter.cs
+  s_d2bbcdc353c36a::t_1894b920f5bbb2 1-31
+scripts/hooks/post-edit-check.sh
+  s_df2d655fee9209::t_d48d70b4bc29ff 1-33
+.github/workflows/ci.yml
+  s_df2d655fee9209::t_4919268c745235 1-48
+.claude/rules/testing.md
+  s_df2d655fee9209::t_cf5c0311594f67 1-34
+client/src/app/app.component.spec.ts
+  s_df2d655fee9209::t_49b163dc84bb69 1-2,4,7,11,21,25-26
+API/Swagger/swagger-login-panel.js
+  s_d2bbcdc353c36a::t_cae2bef95b5028 1-107
+tests/API.IntegrationTests/Products/ProductsEndpointsTests.cs
+  s_df2d655fee9209::t_3e704b4b994403 1-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "614753142f1d4fdd48f746f7a7942c56e95ca401",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_d2bbcdc353c36a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3bf6a9b-e2b5-48bf-a62c-1b1b5b41e287",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Juan Vargas <jvargasc@gmail.com>"
+    },
+    "s_df2d655fee9209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0821a86a-933d-4b09-817b-7efef854153e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
