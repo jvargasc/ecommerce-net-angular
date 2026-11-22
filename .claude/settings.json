@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(bash scripts/test.sh)",
+      "Bash(SKIP_INTEGRATION_TESTS=1 bash scripts/test.sh)",
+      "Bash(bash scripts/build.sh:*)",
+      "Bash(dotnet restore:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet format:*)",
+      "Bash(dotnet ef migrations list:*)",
+      "Bash(npm ci:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx ng build:*)",
+      "Bash(npx ng test:*)",
+      "Bash(npx tsc:*)",
+      "Bash(docker compose up -d:*)",
+      "Bash(docker compose ps:*)",
+      "Bash(docker info:*)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File scripts/test.ps1)",
+      "PowerShell(dotnet restore:*)",
+      "PowerShell(dotnet build:*)",
+      "PowerShell(dotnet test:*)",
+      "PowerShell(dotnet format:*)",
+      "PowerShell(npx ng build:*)",
+      "PowerShell(npx ng test:*)",
+      "PowerShell(npx tsc:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./API/appsettings.json)",
+      "Bash(dotnet ef database drop:*)",
+      "Bash(docker compose down -v:*)",
+      "PowerShell(dotnet ef database drop:*)",
+      "PowerShell(docker compose down -v:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/hooks/post-edit-check.sh\"",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

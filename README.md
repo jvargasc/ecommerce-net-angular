@@ -1,0 +1,103 @@
+# Skinet
+
+An e-commerce store: an ASP.NET Core 9 Web API with an Angular 20 client.
+
+| Part | Tech |
+|------|------|
+| `API/` | ASP.NET Core 9 controllers, ASP.NET Identity (cookie auth), SignalR, serves the built client from `wwwroot` |
+| `Infrastructure/` | EF Core 9 (SQL Server), Redis (cart + response cache), Stripe |
+| `Core/` | Entities, interfaces, specifications |
+| `client/` | Angular 20, Angular Material, Tailwind CSS, Jasmine/Karma |
+| `tests/` | `Core.UnitTests` (xUnit) and `API.IntegrationTests` (xUnit + WebApplicationFactory + Testcontainers) |
+
+## Prerequisites
+
+| Tool | Version | Check |
+|------|---------|-------|
+| .NET SDK | 9.0 or later (projects target `net9.0`) | `dotnet --list-sdks` |
+| Node.js | 20.19+ or 22.12+ (Angular 20), npm 10+ | `node -v` |
+| Docker | Docker Desktop / Engine with Compose v2 | `docker compose version` |
+| Google Chrome | any recent version (headless Angular tests) | |
+| EF Core CLI | 9.x, only needed to create migrations | `dotnet tool install --global dotnet-ef --version 9.*` |
+| Stripe account | test-mode keys, only needed for checkout | |
+
+Bash scripts run in Git Bash on Windows. Windows-native alternatives are given where they differ.
+
+## 1. Clone and configure
+
+```bash
+git clone <repo-url> && cd ecommerce-net-angular
+cp .env.example .env        # then edit .env with your real values (it is gitignored)
+```
+
+The API reads configuration from `API/appsettings.json` (gitignored, so not in a fresh clone), then `API/appsettings.Development.json` (committed, has the local SQL Server/Redis connection strings), then environment variables. The names in `.env` use the environment-variable form (`StripeSettings__SecretKey` = `StripeSettings:SecretKey`). ASP.NET Core does not read `.env` files by itself, so load it into the shell before `dotnet run`:
+
+```bash
+set -a; source .env; set +a                     # bash
+```
+```powershell
+Get-Content .env | Where-Object { $_ -match '^\s*[^#].*=' } | ForEach-Object { $n, $v = $_ -split '=', 2; Set-Item "env:$n" $v.Trim("'") }   # PowerShell
+```
+
+You can instead put the same keys in `API/appsettings.json` (`"StripeSettings": { "PublishableKey": "...", "SecretKey": "...", "WhSecret": "..." }`). The Stripe publishable key must also match `stripePublickey` in `client/src/environments/environment*.ts`.
+
+Without Stripe keys, everything except payment and coupon endpoints still runs, and all tests pass.
+
+## 2. Start local dependencies
+
+```bash
+docker compose up -d        # SQL Server 2022 on :1433, Redis on :6379
+docker compose ps
+```
+
+The SQL Server SA password is set in `docker-compose.yml`, and it must match `ConnectionStrings:DefaultConnection`.
+
+**Migrations and seed data run automatically** when the API starts (`Program.cs` calls `Database.MigrateAsync()` and `StoreContextSeed.SeedAsync`, which loads `Infrastructure/Data/SeedData/*.json` and creates an `admin@test.com` admin user). To add a migration:
+
+```bash
+dotnet ef migrations add <Name> -p Infrastructure -s API
+dotnet ef migrations list -p Infrastructure -s API
+```
+
+## 3. Install, build and run
+
+```bash
+cd client && npm ci && npx ng build && cd ..     # production build into API/wwwroot
+dotnet run --project API                         # https://localhost:5001 (API + built client)
+```
+
+To work on the client with live reload, run `cd client && npx ng serve` (https://localhost:4200, uses the certificate in `client/ssl/`) while the API is running.
+
+## 4. Test
+
+One command runs everything CI runs: restore, client build, .NET build, `dotnet format` check, Angular unit tests, .NET unit tests and integration tests.
+
+```bash
+bash scripts/test.sh                                  # Docker must be running for integration tests
+SKIP_INTEGRATION_TESTS=1 bash scripts/test.sh         # without Docker (integration tests reported as SKIPPED)
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/test.ps1
+```
+
+Individual suites:
+
+```bash
+dotnet test tests/Core.UnitTests --artifacts-path .artifacts
+dotnet test tests/API.IntegrationTests --artifacts-path .artifacts   # starts SQL Server + Redis containers itself
+cd client && npx ng test --watch=false --browsers=ChromeHeadless
+dotnet format skinet.sln --verify-no-changes                           # format check (drop the flag to fix)
+```
+
+The integration tests don't use your `docker compose` database. Testcontainers starts throwaway containers and removes them afterwards.
+
+`--artifacts-path .artifacts` sends .NET build output to `.artifacts/` instead of `API/bin`, so builds and tests work while `dotnet run` is running.
+
+## CI / deployment
+
+- `.github/workflows/ci.yml` runs `bash scripts/test.sh` on every pull request and on pushes to `master`.
+- `.github/workflows/master_skinet-course.yml` builds and deploys `master` to Azure App Service.
+
+## Working with Claude Code
+
+See `CLAUDE.md`, `.claude/rules/` and the `/verify` skill in `.claude/skills/verify/`.

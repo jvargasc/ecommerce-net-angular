@@ -1,0 +1,48 @@
+name: CI
+
+# Runs the same script developers run locally (scripts/test.sh): restore, Angular build,
+# .NET build, dotnet format check, Angular unit tests, .NET unit tests, and integration
+# tests (Testcontainers SQL Server + Redis, using the runner's Docker engine).
+# Deployment stays in master_skinet-course.yml.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      # Ubuntu 24.04 restricts unprivileged user namespaces, which breaks Chrome's sandbox
+      # under Karma ("No usable sandbox"). Relax it for this ephemeral runner only.
+      - name: Allow Chrome sandbox for headless tests
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Build and test
+        run: bash scripts/test.sh
