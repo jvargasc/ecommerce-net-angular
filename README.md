@@ -10,6 +10,34 @@ An e-commerce store: an ASP.NET Core 9 Web API with an Angular 20 client.
 | `client/` | Angular 20, Angular Material, Tailwind CSS, Jasmine/Karma |
 | `tests/` | `Core.UnitTests` (xUnit) and `API.IntegrationTests` (xUnit + WebApplicationFactory + Testcontainers) |
 
+## Live demo
+
+**https://skinet-course-fcf0avekfsg6cjhr.westcentralus-01.azurewebsites.net/**
+
+- Hosted on Azure App Service. Every push to `master` is built and deployed by GitHub Actions (`.github/workflows/master_skinet-course.yml`).
+- The first request after a quiet period can take a few seconds while the app wakes up.
+- Payments run in **Stripe test mode**: no real money moves. Register any account, then pay with the test card `4242 4242 4242 4242`, any future expiry date and any CVC.
+- It's a demo: don't enter real personal details.
+
+### Why the seeded admin user stays in
+
+On startup, `Infrastructure/Data/StoreContextSeed.cs` creates an admin account in every environment, including the live demo. That's a deliberate choice for this course project:
+- **The admin features are part of what the demo shows.** The admin pages (all orders, refunds) need an admin account. Seeding it keeps the deployed app working right after a fresh database, with no manual setup step.
+- **There's nothing real to protect.** The live database holds only seed products and demo orders. Payments run in Stripe test mode, so an admin refund moves no real money.
+- **The risk is known and accepted.** The account's details are in the source code, so anyone who reads the repo can sign in as admin on the live demo. The worst case is changes to demo data, which the seed recreates on a fresh database.
+
+A real store would not do this. It would create the first admin from configuration (an App Service setting or Key Vault secret), or only in Development, and require a password change on first sign-in.
+
+## Screenshots
+
+| Home | Shop |
+|------|------|
+| ![Home page with the SkiNet hero banner](docs/screenshots/home.png) | ![Shop page: product grid with search, filters, sorting and paging](docs/screenshots/shop.png) |
+
+| Product details | Cart |
+|-----------------|------|
+| ![Product details page with price, quantity and Add to cart](docs/screenshots/product-details.png) | ![Cart with two items, order summary and voucher code](docs/screenshots/cart.png) |
+
 ## Prerequisites
 
 | Tool | Version | Check |
