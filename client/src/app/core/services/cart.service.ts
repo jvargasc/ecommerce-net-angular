@@ -1,14 +1,14 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { Cart, CartItem, Coupon } from '../../shared/models/cart';
-import { Product } from '../../shared/models/product';
-import { map, tap } from 'rxjs/operators';
-import { DeliveryMethod } from '../../shared/models/deliveryMethod';
+import { computed, Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { map, tap } from 'rxjs/operators';
+import { environment } from '../../../environments/environment';
+import { Cart, CartItem, Coupon } from '../../shared/models/cart';
+import { DeliveryMethod } from '../../shared/models/deliveryMethod';
+import { Product } from '../../shared/models/product';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CartService {
   baseUrl = environment.apiUrl;
@@ -42,24 +42,24 @@ export class CartService {
       subtotal,
       shipping,
       discount: discountValue,
-      total
-    }
+      total,
+    };
   });
 
   getCart(id: string) {
     return this.http.get<Cart>(this.baseUrl + 'cart?id=' + id).pipe(
-      map(cart => {
+      map((cart) => {
         this.cart.set(cart);
         return cart;
-      })
+      }),
     );
   }
 
   setCart(cart: Cart) {
     return this.http.post<Cart>(this.baseUrl + 'cart', cart).pipe(
-      tap(cart => {
+      tap((cart) => {
         this.cart.set(cart);
-      })
+      }),
     );
   }
 
@@ -75,7 +75,7 @@ export class CartService {
   async removeItemFromCart(productId: number, quantity = 1) {
     const cart = this.cart();
     if (!cart) return;
-    const index = cart.items.findIndex(x => x.productId == productId);
+    const index = cart.items.findIndex((x) => x.productId === productId);
     if (index !== -1) {
       if (cart.items[index].quantity > quantity) {
         cart.items[index].quantity -= quantity;
@@ -95,12 +95,12 @@ export class CartService {
       next: () => {
         localStorage.removeItem('cart_id');
         this.cart.set(null);
-      }
+      },
     });
   }
 
   addOrUpdateItem(items: CartItem[], item: CartItem, quantity: number): CartItem[] {
-    const index = items.findIndex(x => x.productId === item.productId);
+    const index = items.findIndex((x) => x.productId === item.productId);
     if (index === -1) {
       item.quantity = quantity;
       items.push(item);
@@ -113,21 +113,21 @@ export class CartService {
 
   mapProductToCartItem(item: Product): CartItem {
     return {
-      productId : item.id,
+      productId: item.id,
       productName: item.name,
       price: item.price,
       quantity: 0,
       pictureUrl: item.pictureUrl,
       brand: item.brand,
-      type: item.type
-    }
+      type: item.type,
+    };
   }
 
   applyDiscount(code: string) {
     return this.http.get<Coupon>(this.baseUrl + 'coupons/' + code);
   }
 
-  private isProduct(item: CartItem | Product) : item is Product {
+  private isProduct(item: CartItem | Product): item is Product {
     return (item as Product).id !== undefined;
   }
 
@@ -136,5 +136,4 @@ export class CartService {
     localStorage.setItem('cart_id', cart.id);
     return cart;
   }
-
 }

@@ -40,6 +40,9 @@ dotnet build skinet.sln --no-restore --artifacts-path "$ARTIFACTS" -nologo
 step "Format check: dotnet format --verify-no-changes"
 dotnet format skinet.sln --verify-no-changes
 
+step "Lint + format check: Biome (client)"
+(cd client && npx biome ci)
+
 step "Unit tests: Angular (Karma, ChromeHeadless)"
 (cd client && npx ng test --watch=false --browsers=ChromeHeadless --no-progress)
 

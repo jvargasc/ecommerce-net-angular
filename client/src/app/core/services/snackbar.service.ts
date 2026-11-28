@@ -1,8 +1,8 @@
-import { inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SnackbarService {
   private snackbar = inject(MatSnackBar);
@@ -10,14 +10,14 @@ export class SnackbarService {
   error(message: string) {
     this.snackbar.open(message, 'close', {
       duration: 5000,
-      panelClass: ['snack-error']
-    })
+      panelClass: ['snack-error'],
+    });
   }
 
   success(message: string) {
     this.snackbar.open(message, 'close', {
       duration: 5000,
-      panelClass: ['snack-success']
-    })
+      panelClass: ['snack-success'],
+    });
   }
 }

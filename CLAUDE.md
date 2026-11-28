@@ -10,10 +10,12 @@ Skinet: an e-commerce course project. ASP.NET Core 9 Web API (`API/` → `Infras
 - Run: `docker compose up -d`, then `cd client && npx ng build`, then `dotnet run --project API` (https://localhost:5001). Client dev server: `cd client && npx ng serve` (https://localhost:4200)
 - Unit tests: `dotnet test tests/Core.UnitTests --artifacts-path .artifacts` and `cd client && npx ng test --watch=false --browsers=ChromeHeadless`
 - Integration tests (need Docker): `dotnet test tests/API.IntegrationTests --artifacts-path .artifacts`
-- Format / lint: `dotnet format skinet.sln` (check only: `--verify-no-changes`). The client has no linter. The Prettier config in `client/package.json` is editor-only (Prettier isn't installed).
+- Format / lint: `dotnet format skinet.sln` (check only: `--verify-no-changes`; rules in the root `.editorconfig`). Client: `cd client && npx biome check --write` (check only: `npx biome ci`; config `client/biome.json`). The Prettier config in `client/package.json` is editor-only (Prettier isn't installed); Biome is the source of truth.
+- Pre-commit hook: Husky (`client/.husky/pre-commit`, installed by `npm ci` in `client/`) runs `scripts/precommit/pre-commit.sh` on staged files. Run it by hand: `sh scripts/precommit/pre-commit.sh`. Settings: `scripts/precommit/config.sh`.
 - Migration: `dotnet ef migrations add <Name> -p Infrastructure -s API`. List: `dotnet ef migrations list -p Infrastructure -s API`
 
 ## Constraints
+- The .NET SDK is pinned to 9.0.x by `global.json` (rollForward `latestFeature`), matching CI.
 - Use `--artifacts-path .artifacts` for builds and tests. A running `dotnet run` locks `API/bin`, and a plain `dotnet build` then fails with MSB3027.
 - Restart order when running the app: build Angular into `API/wwwroot` first, then build/run .NET, then wait for startup (migrations + seed run on boot).
 - Don't hand-edit generated EF migrations, `*.Designer.cs` or `StoreContextModelSnapshot.cs`. Add a new migration instead.

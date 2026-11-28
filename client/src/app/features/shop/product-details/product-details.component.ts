@@ -1,15 +1,15 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { ShopService } from '../../../core/services/shop.service';
-import { ActivatedRoute } from '@angular/router';
-import { Product } from '../../../shared/models/product';
 import { CurrencyPipe } from '@angular/common';
-import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
-import { MatFormField, MatLabel } from '@angular/material/form-field'
-import { MatInput } from '@angular/material/input'
-import { MatDivider } from '@angular/material/divider';
-import { CartService } from '../../../core/services/cart.service';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
+import { MatDivider } from '@angular/material/divider';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
+import { ActivatedRoute } from '@angular/router';
+import { CartService } from '../../../core/services/cart.service';
+import { ShopService } from '../../../core/services/shop.service';
+import { Product } from '../../../shared/models/product';
 
 @Component({
   selector: 'app-product-details',
@@ -21,10 +21,10 @@ import { FormsModule } from '@angular/forms';
     MatInput,
     MatLabel,
     MatDivider,
-    FormsModule
-],
+    FormsModule,
+  ],
   templateUrl: './product-details.component.html',
-  styleUrl: './product-details.component.scss'
+  styleUrl: './product-details.component.scss',
 })
 export class ProductDetailsComponent implements OnInit {
   private shopService = inject(ShopService);
@@ -42,11 +42,11 @@ export class ProductDetailsComponent implements OnInit {
     const id = this.activatedRoute.snapshot.paramMap.get('id');
     if (!id) return;
     this.shopService.getProduct(+id).subscribe({
-      next: product => {
+      next: (product) => {
         this.product.set(product);
         this.updateQuantityInCart();
       },
-      error: error => console.log(error)
+      error: (error) => console.log(error),
     });
   }
 
@@ -65,13 +65,12 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   updateQuantityInCart() {
-    this.quantityInCart = this.cartService.cart()?.items
-      .find(x => x.productId === this.product()?.id)?.quantity || 0;
+    this.quantityInCart =
+      this.cartService.cart()?.items.find((x) => x.productId === this.product()?.id)?.quantity || 0;
     this.quantity = this.quantityInCart || 1;
   }
 
   getButtonText() {
     return this.quantityInCart > 0 ? 'Update cart' : 'Add to cart';
   }
-
 }

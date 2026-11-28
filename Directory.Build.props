@@ -1,0 +1,21 @@
+<Project>
+  <!-- Applies to every project under the repo root (API, Core, Infrastructure, tests/*). -->
+  <PropertyGroup>
+    <!-- Roslyn analyzers ship with the SDK. AnalysisLevel stays at the SDK default for now:
+         latest-recommended adds ~35 warning types (CA1707, CA1848, ...) and dotnet format
+         would then fail on the fixable ones. Promote rules one by one in .editorconfig instead. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <!-- EnforceCodeStyleInBuild stays off: with it on, `dotnet format verify-no-changes` exits 2
+         on the existing compiler warnings (CS8618, CS0618, ...). Style is enforced by dotnet format
+         in the pre-commit hook and CI. Revisit once the build has no warnings. -->
+    <!-- Turn on only when the solution builds without warnings. -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+
+    <!-- NuGet Audit at restore: direct + transitive, report moderate and above,
+         fail restore/build on high (NU1903) and critical (NU1904) advisories. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>moderate</NuGetAuditLevel>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1903;NU1904</WarningsAsErrors>
+  </PropertyGroup>
+</Project>

@@ -1,28 +1,20 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { OrderService } from '../../../core/services/order.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Order } from '../../../shared/models/order';
-import { MatCardModule } from '@angular/material/card';
-import { MatButton } from '@angular/material/button';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { AddressPipe } from "../../../shared/pipes/address-pipe";
-import { PaymentCardPipe } from "../../../shared/pipes/payment-card-pipe";
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { MatButton } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AccountService } from '../../../core/services/account.service';
 import { AdminService } from '../../../core/services/admin.service';
-import { CdkAutofill } from '@angular/cdk/text-field';
+import { OrderService } from '../../../core/services/order.service';
+import { Order } from '../../../shared/models/order';
+import { AddressPipe } from '../../../shared/pipes/address-pipe';
+import { PaymentCardPipe } from '../../../shared/pipes/payment-card-pipe';
 
 @Component({
   selector: 'app-order-detailed',
-  imports: [
-    MatCardModule,
-    MatButton,
-    DatePipe,
-    CurrencyPipe,
-    AddressPipe,
-    PaymentCardPipe,
-],
+  imports: [MatCardModule, MatButton, DatePipe, CurrencyPipe, AddressPipe, PaymentCardPipe],
   templateUrl: './order-detailed.component.html',
-  styleUrl: './order-detailed.component.scss'
+  styleUrl: './order-detailed.component.scss',
 })
 export class OrderDetailedComponent implements OnInit {
   private orderService = inject(OrderService);
@@ -52,9 +44,7 @@ export class OrderDetailedComponent implements OnInit {
       : this.orderService.getOrderDetailed(+id);
 
     loadOrderData.subscribe({
-      next: order => this.order.set(order)
+      next: (order) => this.order.set(order),
     });
-
   }
-
 }

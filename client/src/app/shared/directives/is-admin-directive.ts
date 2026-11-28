@@ -1,8 +1,8 @@
-import { Directive, OnInit, ViewContainerRef, TemplateRef, inject, effect } from '@angular/core';
+import { Directive, effect, inject, TemplateRef, ViewContainerRef } from '@angular/core';
 import { AccountService } from '../../core/services/account.service';
 
 @Directive({
-  selector: '[appIsAdmin]'
+  selector: '[appIsAdmin]',
 })
 export class IsAdminDirective {
   private accountService = inject(AccountService);
@@ -18,5 +18,4 @@ export class IsAdminDirective {
       }
     });
   }
-
 }
