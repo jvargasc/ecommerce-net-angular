@@ -41,6 +41,7 @@ else {
 Invoke-Step 'Build: Angular client (production -> API/wwwroot)' { npx ng build --no-progress } $Client
 Invoke-Step 'Build: .NET solution' { dotnet build skinet.sln --no-restore --artifacts-path $Artifacts -nologo }
 Invoke-Step 'Format check: dotnet format --verify-no-changes' { dotnet format skinet.sln --verify-no-changes }
+Invoke-Step 'Lint + format check: Biome (client)' { npx biome ci } $Client
 Invoke-Step 'Unit tests: Angular (Karma, ChromeHeadless)' { npx ng test --watch=false --browsers=ChromeHeadless --no-progress } $Client
 Invoke-Step 'Unit tests: tests/Core.UnitTests' { dotnet test tests/Core.UnitTests/Core.UnitTests.csproj --no-build --artifacts-path $Artifacts }
 

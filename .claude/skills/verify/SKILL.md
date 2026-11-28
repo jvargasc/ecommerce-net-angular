@@ -26,11 +26,12 @@ On Windows without Git Bash: `powershell -ExecutionPolicy Bypass -File scripts/t
 | 3 | Build client | `npx ng build` in `client/` (production, writes `API/wwwroot`) | exit 0, no budget **errors** (budget warnings are allowed) |
 | 4 | Build .NET | `dotnet build skinet.sln --no-restore --artifacts-path .artifacts` | exit 0, `0 Error(s)`. Existing nullable warnings are allowed. Don't add new warnings in files you touched |
 | 5 | Format check | `dotnet format skinet.sln --verify-no-changes` | exit 0. If it fails, run `dotnet format skinet.sln` and re-run |
-| 6 | Angular unit tests | `npx ng test --watch=false --browsers=ChromeHeadless` | `TOTAL: N SUCCESS`, 0 failed |
-| 7 | .NET unit tests | `dotnet test tests/Core.UnitTests --no-build --artifacts-path .artifacts` | `Failed: 0`, Total > 0 |
-| 8 | Integration tests | `dotnet test tests/API.IntegrationTests --no-build --artifacts-path .artifacts` | `Failed: 0`, Total > 0 |
+| 6 | Client lint + format | `npx biome ci` in `client/` | exit 0 (warnings/infos allowed). If it fails, run `npx biome check --write` in `client/` and re-run |
+| 7 | Angular unit tests | `npx ng test --watch=false --browsers=ChromeHeadless` | `TOTAL: N SUCCESS`, 0 failed |
+| 8 | .NET unit tests | `dotnet test tests/Core.UnitTests --no-build --artifacts-path .artifacts` | `Failed: 0`, Total > 0 |
+| 9 | Integration tests | `dotnet test tests/API.IntegrationTests --no-build --artifacts-path .artifacts` | `Failed: 0`, Total > 0 |
 
-The script stops at the first failing step (`set -euo pipefail`) and exits non-zero. The last line `==> All checks passed` means steps 1–8 all passed.
+The script stops at the first failing step (`set -euo pipefail`) and exits non-zero. The last line `==> All checks passed` means steps 1–9 all passed.
 
 If something fails, fix the cause and re-run the whole script. To iterate faster, re-run only the failing command from the table, then finish with a full run.
 
@@ -42,6 +43,7 @@ Verification (bash scripts/test.sh) — PASSED | FAILED at step N
 - Client build:        ok
 - .NET build:          ok (0 errors, N warnings)
 - Format check:        ok
+- Biome (client):      ok
 - Angular tests:       2/2 passed
 - Core.UnitTests:      14/14 passed
 - API.IntegrationTests: 10/10 passed   (or: SKIPPED — Docker not running)

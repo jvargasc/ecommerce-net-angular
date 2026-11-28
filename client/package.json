@@ -6,7 +6,10 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "prepare": "cd .. && husky client/.husky",
+    "lint": "biome check",
+    "format": "biome check --write"
   },
   "prettier": {
     "printWidth": 100,
@@ -43,7 +46,9 @@
     "@angular/build": "^20.1.6",
     "@angular/cli": "^20.1.6",
     "@angular/compiler-cli": "^20.1.0",
+    "@biomejs/biome": "2.5.1",
     "@types/jasmine": "~5.1.0",
+    "husky": "9.1.7",
     "jasmine-core": "~5.8.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",

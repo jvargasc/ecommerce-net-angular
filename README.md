@@ -66,11 +66,17 @@ cd client && npm ci && npx ng build && cd ..     # production build into API/www
 dotnet run --project API                         # https://localhost:5001 (API + built client)
 ```
 
+`npm ci` in `client/` also installs the git pre-commit hook (Husky, `client/.husky/pre-commit`). On every commit it checks only the staged files:
+- Client `.ts/.js/.json`: Biome format + lint (`client/biome.json`). Fix with `cd client && npm run format`.
+- `.cs` files: `dotnet format --verify-no-changes` (rules in the root `.editorconfig`). Fix with `dotnet format skinet.sln --include <file>`.
+
+The checks live in `scripts/precommit/` (settings in `config.sh`). Run them by hand with `sh scripts/precommit/pre-commit.sh`. `git commit --no-verify` skips them, but CI runs the same checks on the whole repo.
+
 To work on the client with live reload, run `cd client && npx ng serve` (https://localhost:4200, uses the certificate in `client/ssl/`) while the API is running.
 
 ## 4. Test
 
-One command runs everything CI runs: restore, client build, .NET build, `dotnet format` check, Angular unit tests, .NET unit tests and integration tests.
+One command runs everything CI runs: restore, client build, .NET build, `dotnet format` check, Biome check, Angular unit tests, .NET unit tests and integration tests.
 
 ```bash
 bash scripts/test.sh                                  # Docker must be running for integration tests
@@ -87,6 +93,7 @@ dotnet test tests/Core.UnitTests --artifacts-path .artifacts
 dotnet test tests/API.IntegrationTests --artifacts-path .artifacts   # starts SQL Server + Redis containers itself
 cd client && npx ng test --watch=false --browsers=ChromeHeadless
 dotnet format skinet.sln --verify-no-changes                           # format check (drop the flag to fix)
+cd client && npx biome ci                                              # client lint + format check (npm run format to fix)
 ```
 
 The integration tests don't use your `docker compose` database. Testcontainers starts throwaway containers and removes them afterwards.

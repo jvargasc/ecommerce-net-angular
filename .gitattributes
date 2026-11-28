@@ -1,0 +1,6 @@
+# Keep LF in the working tree for files that tools check byte-for-byte, regardless of core.autocrlf:
+# - client/: Biome enforces LF (client/biome.json), so a CRLF checkout would fail every file.
+# - shell scripts and Husky hooks: sh can't run a script with CRLF line endings.
+client/** text=auto eol=lf
+*.sh text eol=lf
+client/.husky/* text eol=lf

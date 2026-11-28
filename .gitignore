@@ -436,3 +436,7 @@ API/appsettings.json
 
 # .NET build output from scripts/ (dotnet --artifacts-path)
 .artifacts/
+
+# Pre-commit coverage output (scripts/precommit)
+.coverage-staged/
+client/coverage-staged/
