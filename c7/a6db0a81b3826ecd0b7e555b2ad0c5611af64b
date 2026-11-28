@@ -1,0 +1,148 @@
+client/src/app/features/shop/product-item/product-item.component.ts
+  s_e052413adef24a::t_87be131603d9e1 2,4,8,12,14
+client/src/app/shared/components/server-error/server-error.component.ts
+  s_e052413adef24a::t_87be131603d9e1 7,9
+client/src/app/shared/models/product.ts
+  s_e052413adef24a::t_87be131603d9e1 10
+client/src/app/core/interceptors/auth-interceptor.ts
+  s_e052413adef24a::t_87be131603d9e1 5
+client/src/app/core/guards/admin-guard.ts
+  s_e052413adef24a::t_87be131603d9e1 2
+client/src/app/features/orders/order-detailed/order-detailed.component.ts
+  s_e052413adef24a::t_87be131603d9e1 1,4-5,8-11,15,17,47
+client/src/app/shared/models/pagination.ts
+  s_e052413adef24a::t_87be131603d9e1 6
+client/src/app/features/checkout/checkout-review/checkout-review.component.ts
+  s_e052413adef24a::t_2552b9e7406e8a 2
+  s_e052413adef24a::t_87be131603d9e1 4,10,12
+client/src/app/features/home/home.component.ts
+  s_e052413adef24a::t_87be131603d9e1 6,8,10
+client/src/app/shared/models/order.ts
+  s_e052413adef24a::t_87be131603d9e1 2-14,18-24,28-31,35-39,47
+client/src/app/core/services/account.service.ts
+  s_e052413adef24a::t_87be131603d9e1 2,4-5,9,24-26,35,38,43-45,51-55,60
+client/src/app/shared/components/confirmation-dialog/confirmation-dialog.component.ts
+  s_e052413adef24a::t_87be131603d9e1 3,9
+client/src/app/core/services/snackbar.service.ts
+  s_e052413adef24a::t_87be131603d9e1 1,5,13-14,20-21
+client/src/app/core/services/shop.service.ts
+  s_e052413adef24a::t_87be131603d9e1 2-3,9,12-15,17-18,20-21,24-25,28-29,32-33,36-58
+client/src/app/features/shop/shop.component.ts
+  s_e052413adef24a::t_87be131603d9e1 2-4,7,10-11,14-15,30-31,33,43-45,52-53,71-73,100-102,105,112
+client/src/app/features/checkout/checkout.component.ts
+  s_e052413adef24a::t_87be131603d9e1 1-2,4-6,9-19,21-23,39-40,42,54-58,67-77,81,83,85,88,90,92,95,97,103,116,150,166,179,183-184,199-200
+client/src/app/shared/directives/is-admin-directive.ts
+  s_e052413adef24a::t_87be131603d9e1 1,5
+client/src/app/features/account/register/register.component.ts
+  s_e052413adef24a::t_87be131603d9e1 6,12,14,33-34,36
+client/src/app/features/cart/cart.component.ts
+  s_e052413adef24a::t_87be131603d9e1 2,5-6,10,12
+client/src/app/features/checkout/checkout-delivery/checkout-delivery.component.ts
+  s_e052413adef24a::t_87be131603d9e1 1,4,6,11,13,15,22,24,30
+client/src/app/features/orders/order.component.ts
+  s_e052413adef24a::t_87be131603d9e1 1,3,9,11,19
+client/src/app/features/account/login/login.component.ts
+  s_e052413adef24a::t_87be131603d9e1 8,12,14,30,38
+client/src/app/core/services/dialog.service.ts
+  s_e052413adef24a::t_87be131603d9e1 1,4,7,15
+client/src/app/core/services/signalr.service.ts
+  s_e052413adef24a::t_87be131603d9e1 3,7,17,22,31
+client/src/app/features/admin/admin.component.ts
+  s_e052413adef24a::t_87be131603d9e1 1-2,7,9-10,12,31-32,34,51,56,75,82-84
+  s_e052413adef24a::t_2552b9e7406e8a 3,5
+client/src/app/core/services/order.service.ts
+  s_e052413adef24a::t_87be131603d9e1 2-3,7
+client/src/app/shared/models/deliveryMethod.ts
+  s_e052413adef24a::t_87be131603d9e1 7
+client/src/app/core/services/init.service.ts
+  s_e052413adef24a::t_87be131603d9e1 1,4,8,22-25
+client/src/app/features/orders/routes.ts
+  s_e052413adef24a::t_87be131603d9e1 1-4,7-8
+client/src/environments/environment.ts
+  s_e052413adef24a::t_87be131603d9e1 5-6
+client/src/app/core/services/busy.service.ts
+  s_e052413adef24a::t_87be131603d9e1 4
+client/src/environments/environment.development.ts
+  s_e052413adef24a::t_87be131603d9e1 5-6
+client/src/main.ts
+  s_e052413adef24a::t_87be131603d9e1 3,5
+client/src/app/core/guards/auth-guard.ts
+  s_e052413adef24a::t_87be131603d9e1 1,3,14,18-19,21
+client/src/app/features/checkout/checkout-success/checkout-success.component.ts
+  s_e052413adef24a::t_87be131603d9e1 1,3-4,6,20,23,25
+client/src/app/shared/pipes/address-pipe.ts
+  s_e052413adef24a::t_456b74e4fd7d77 10-11
+  s_e052413adef24a::t_87be131603d9e1 6,15-16
+client/src/app/core/interceptors/error-interceptor.ts
+  s_e052413adef24a::t_2552b9e7406e8a 2
+  s_e052413adef24a::t_87be131603d9e1 18,23,27,30,36,40
+client/src/app/features/account/routes.ts
+  s_e052413adef24a::t_87be131603d9e1 1-3,6-7
+client/src/app/features/shop/product-details/product-details.component.ts
+  s_e052413adef24a::t_87be131603d9e1 2-3,6-9,11-12,24-25,27,45,49,68-69
+client/src/app/layout/header/header.component.ts
+  s_e052413adef24a::t_87be131603d9e1 2-7,9,17-19,27-28,30,43-44
+client/src/app/shared/components/order-summary/order-summary.component.ts
+  s_e052413adef24a::t_2552b9e7406e8a 1
+  s_e052413adef24a::t_87be131603d9e1 3,6,10-11,23,26,37,47
+client/src/app/shared/components/empty-state/empty-state.component.ts
+  s_e052413adef24a::t_87be131603d9e1 1,8,10
+client/src/app/features/checkout/routes.ts
+  s_e052413adef24a::t_87be131603d9e1 1-6,9-14
+client/src/app/shared/components/not-found/not-found.component.ts
+  s_e052413adef24a::t_87be131603d9e1 8,10,12
+client/src/app/core/services/checkout.service.ts
+  s_e052413adef24a::t_87be131603d9e1 2,4-5,8,15,18-19,21-23
+client/src/app/app.routes.ts
+  s_e052413adef24a::t_87be131603d9e1 2-5,8,14-40
+client/src/app/shared/pipes/payment-card-pipe.ts
+  s_e052413adef24a::t_87be131603d9e1 6,9-12,14-16,19
+client/src/app/app.config.ts
+  s_e052413adef24a::t_87be131603d9e1 1-8,10,12,32,41,45-47
+client/src/app/core/services/stripe.service.ts
+  s_e052413adef24a::t_87be131603d9e1 2-11,13-14,16,19,44-47,72,91,105,107,124,126,138,144
+client/src/app/core/interceptors/loading-interceptor.ts
+  s_e052413adef24a::t_87be131603d9e1 5,8,13-14
+client/src/app/core/guards/empty-cart-guard.ts
+  s_e052413adef24a::t_87be131603d9e1 1
+client/src/app/core/services/admin.service.ts
+  s_e052413adef24a::t_87be131603d9e1 2,5,9,22
+client/src/app/features/cart/cart-item/cart-item.component.ts
+  s_e052413adef24a::t_87be131603d9e1 1,3,5,7,11,13
+client/src/app/features/shop/filters-dialog/filters-dialog.component.ts
+  s_e052413adef24a::t_87be131603d9e1 2-4,7,11,13,26-27
+client/src/app/app.component.ts
+  s_e052413adef24a::t_87be131603d9e1 3,6,8
+client/src/app/shared/models/users.ts
+  s_e052413adef24a::t_87be131603d9e1 2-7,16
+client/src/app/core/services/cart.service.ts
+  s_e052413adef24a::t_011f8a84030e24 78
+  s_e052413adef24a::t_87be131603d9e1 2-3,5-6,8,11,45-46,51,54,60,62,98,103,116,122-123,130
+client/src/app/shared/components/text-input/text-input.component.ts
+  s_e052413adef24a::t_87be131603d9e1 8,10,20,22,24
+client/src/app/shared/models/cart.ts
+  s_e052413adef24a::t_87be131603d9e1 1,10,20,37
+client/src/app/features/test-error/test-error.component.ts
+  s_e052413adef24a::t_87be131603d9e1 8,10,19-20,26-27,33-34,40-41,47-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c7a6db0a81b3826ecd0b7e555b2ad0c5611af64b",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_e052413adef24a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd764566-bb4e-440b-bf76-9cf4c476b096",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
