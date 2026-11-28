@@ -1,23 +1,16 @@
-import { Component, inject, input } from '@angular/core';
-import { CartItem } from '../../../shared/models/cart';
-import { RouterLink } from '@angular/router';
-import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
-import { MatIconButton } from "@angular/material/button";
 import { CurrencyPipe } from '@angular/common';
+import { Component, inject, input } from '@angular/core';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 import { CartService } from '../../../core/services/cart.service';
+import { CartItem } from '../../../shared/models/cart';
 
 @Component({
   selector: 'app-cart-item',
-  imports: [
-    RouterLink,
-    MatButton,
-    MatIcon,
-    MatIconButton,
-    CurrencyPipe
-],
+  imports: [RouterLink, MatButton, MatIcon, MatIconButton, CurrencyPipe],
   templateUrl: './cart-item.component.html',
-  styleUrl: './cart-item.component.scss'
+  styleUrl: './cart-item.component.scss',
 })
 export class CartItemComponent {
   item = input.required<CartItem>();
@@ -34,5 +27,4 @@ export class CartItemComponent {
   removeItemFromCart() {
     this.cartService.removeItemFromCart(this.item().productId, this.item().quantity);
   }
-
 }

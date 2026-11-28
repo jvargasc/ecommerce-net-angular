@@ -1,10 +1,10 @@
 import { Injectable, signal } from '@angular/core';
-import { environment } from '../../../environments/environment';
 import { HubConnection, HubConnectionBuilder, HubConnectionState } from '@microsoft/signalr';
+import { environment } from '../../../environments/environment';
 import { Order } from '../../shared/models/order';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SignalrService {
   hubUrl = environment.hubUrl;
@@ -14,13 +14,12 @@ export class SignalrService {
   createHubConnection() {
     this.hubConnection = new HubConnectionBuilder()
       .withUrl(this.hubUrl, {
-        withCredentials: true
+        withCredentials: true,
       })
       .withAutomaticReconnect()
       .build();
 
-    this.hubConnection.start()
-    .catch(err => console.error(err));
+    this.hubConnection.start().catch((err) => console.error(err));
 
     this.hubConnection.on('OrderCompleteNotification', (order: Order) => {
       this.orderSignal.set(order);
@@ -29,8 +28,7 @@ export class SignalrService {
 
   stopHubConnection() {
     if (this.hubConnection?.state === HubConnectionState.Connected) {
-      this.hubConnection.stop().catch(err => console.error(err));
+      this.hubConnection.stop().catch((err) => console.error(err));
     }
   }
-
 }

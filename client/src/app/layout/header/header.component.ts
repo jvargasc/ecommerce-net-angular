@@ -1,20 +1,22 @@
 import { Component, inject } from '@angular/core';
-import { MatBadge } from '@angular/material/badge'
-import { MatButton } from '@angular/material/button'
-import { MatIcon } from '@angular/material/icon'
-import { MatProgressBar } from '@angular/material/progress-bar'
+import { MatBadge } from '@angular/material/badge';
+import { MatButton } from '@angular/material/button';
+import { MatDivider } from '@angular/material/divider';
+import { MatIcon } from '@angular/material/icon';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { MatProgressBar } from '@angular/material/progress-bar';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AccountService } from '../../core/services/account.service';
 import { BusyService } from '../../core/services/busy.service';
 import { CartService } from '../../core/services/cart.service';
-import { AccountService } from '../../core/services/account.service';
-import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
-import { MatDivider } from '@angular/material/divider';
 import { IsAdminDirective } from '../../shared/directives/is-admin-directive';
 
 @Component({
   selector: 'app-header',
   imports: [
-    MatBadge, MatButton, MatIcon,
+    MatBadge,
+    MatButton,
+    MatIcon,
     RouterLink,
     RouterLinkActive,
     MatProgressBar,
@@ -22,10 +24,10 @@ import { IsAdminDirective } from '../../shared/directives/is-admin-directive';
     MatMenu,
     MatDivider,
     MatMenuItem,
-    IsAdminDirective
-],
+    IsAdminDirective,
+  ],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+  styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
   busyService = inject(BusyService);
@@ -38,8 +40,7 @@ export class HeaderComponent {
       next: () => {
         this.accountService.currentUser.set(null);
         this.router.navigateByUrl('/');
-      }
-    })
+      },
+    });
   }
-
 }

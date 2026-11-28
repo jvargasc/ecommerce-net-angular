@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BusyService {
   loading = signal(false);
@@ -19,5 +19,4 @@ export class BusyService {
       this.loading.set(false);
     }
   }
-
 }

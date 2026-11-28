@@ -4,4 +4,4 @@ export type DeliveryMethod = {
   description: string;
   price: number;
   id: number;
-}
+};

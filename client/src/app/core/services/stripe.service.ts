@@ -1,14 +1,22 @@
-import { inject, Injectable } from '@angular/core';
-import { ConfirmationToken, loadStripe, Stripe, StripeAddressElement, StripeAddressElementOptions, StripeElements, StripePaymentElement } from '@stripe/stripe-js';
-import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { CartService } from './cart.service';
-import { Cart } from '../../shared/models/cart';
+import { Injectable, inject } from '@angular/core';
+import {
+  ConfirmationToken,
+  loadStripe,
+  Stripe,
+  StripeAddressElement,
+  StripeAddressElementOptions,
+  StripeElements,
+  StripePaymentElement,
+} from '@stripe/stripe-js';
 import { firstValueFrom, map } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { Cart } from '../../shared/models/cart';
 import { AccountService } from './account.service';
+import { CartService } from './cart.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class StripeService {
   baseUrl = environment.apiUrl;
@@ -33,8 +41,10 @@ export class StripeService {
       const stripe = await this.getStripeInstance();
       if (stripe) {
         const cart = await firstValueFrom(this.createOrUpdatePaymentIntent());
-        this.elements = stripe.elements(
-          {clientSecret: cart.clientSecret, appearance: {labels: 'floating'}});
+        this.elements = stripe.elements({
+          clientSecret: cart.clientSecret,
+          appearance: { labels: 'floating' },
+        });
       } else {
         throw new Error('Stripe has not been loaded');
       }
@@ -59,7 +69,7 @@ export class StripeService {
       const elements = await this.initializeElements();
       if (elements) {
         const user = this.accountService.currentUser();
-        let defaultValues: StripeAddressElementOptions['defaultValues'] = {};
+        const defaultValues: StripeAddressElementOptions['defaultValues'] = {};
 
         if (user) {
           defaultValues.name = user.firstName + ' ' + user.lastName;
@@ -78,7 +88,7 @@ export class StripeService {
 
         const options: StripeAddressElementOptions = {
           mode: 'shipping',
-          defaultValues: defaultValues
+          defaultValues: defaultValues,
         };
         this.addressElement = elements.create('address', options);
       } else {
@@ -92,13 +102,12 @@ export class StripeService {
     const stripe = await this.getStripeInstance();
     const elements = await this.initializeElements();
     const result = await this.elements?.submit();
-    if (result!.error) throw new Error(result?.error.message)
+    if (result!.error) throw new Error(result?.error.message);
     if (stripe) {
-      return await stripe.createConfirmationToken({elements});
+      return await stripe.createConfirmationToken({ elements });
     } else {
       throw new Error('Stripe not available');
     }
-
   }
 
   async confirmPayment(confirmationToken: ConfirmationToken) {
@@ -112,9 +121,9 @@ export class StripeService {
       return await stripe.confirmPayment({
         clientSecret: clientSecret,
         confirmParams: {
-          confirmation_token: confirmationToken.id
+          confirmation_token: confirmationToken.id,
         },
-        redirect: 'if_required'
+        redirect: 'if_required',
       });
     } else {
       throw new Error('Unable to load stripe');
@@ -126,13 +135,13 @@ export class StripeService {
     const hasClientSecret = !!cart?.clientSecret;
     if (!cart) throw new Error('Problem with cart');
     return this.http.post<Cart>(this.baseUrl + 'payments/' + cart.id, {}).pipe(
-      map(async cart => {
+      map(async (cart) => {
         if (!hasClientSecret) {
           await firstValueFrom(this.cartService.setCart(cart));
           return cart;
         }
         return cart;
-      })
+      }),
     );
   }
 
@@ -141,5 +150,4 @@ export class StripeService {
     this.addressElement = undefined;
     this.paymentElement = undefined;
   }
-
 }

@@ -1,14 +1,18 @@
-import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
-
-import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
+import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
+import { provideRouter } from '@angular/router';
+import { lastValueFrom } from 'rxjs';
+import { routes } from './app.routes';
+import { authInterceptor } from './core/interceptors/auth-interceptor';
 import { errorInterceptor } from './core/interceptors/error-interceptor';
 import { loadingInterceptor } from './core/interceptors/loading-interceptor';
 import { InitService } from './core/services/init.service';
-import { lastValueFrom } from 'rxjs';
-import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
-import { authInterceptor } from './core/interceptors/auth-interceptor';
 
 // For versions previous to Angular 20
 // function initializeApp(InitService: InitService) {
@@ -25,11 +29,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(),
-    provideHttpClient(withInterceptors([
-          errorInterceptor,
-          loadingInterceptor,
-          authInterceptor
-        ])),
+    provideHttpClient(withInterceptors([errorInterceptor, loadingInterceptor, authInterceptor])),
     // provideAppInitializer(() => initializeApp(inject(InitService))()),
     provideAppInitializer(async () => {
       const initService = inject(InitService);
@@ -38,11 +38,11 @@ export const appConfig: ApplicationConfig = {
         if (splash) {
           splash.remove();
         }
-      })
+      });
     }),
     {
       provide: MAT_DIALOG_DEFAULT_OPTIONS,
-      useValue: { autoFocus: 'dialog', restoreFocus: true }
-    }
-  ]
+      useValue: { autoFocus: 'dialog', restoreFocus: true },
+    },
+  ],
 };

@@ -1,4 +1,4 @@
-import {nanoid} from 'nanoid';
+import { nanoid } from 'nanoid';
 
 export type CartType = {
   id: string;
@@ -7,7 +7,7 @@ export type CartType = {
   paymentIntentId?: string;
   clientSecret?: string;
   coupon?: Coupon;
-}
+};
 
 export type CartItem = {
   productId: number;
@@ -17,7 +17,7 @@ export type CartItem = {
   pictureUrl: string;
   brand: string;
   type: string;
-}
+};
 
 export class Cart implements CartType {
   id = nanoid();
@@ -34,4 +34,4 @@ export type Coupon = {
   percentOff?: number;
   promotionCode: string;
   couponId: string;
-}
+};

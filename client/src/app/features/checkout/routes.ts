@@ -1,12 +1,15 @@
-import { Route } from "@angular/router";
-import { CheckoutComponent } from "./checkout.component";
-import { CheckoutSuccessComponent } from "./checkout-success/checkout-success.component";
-import { authGuard } from "../../core/guards/auth-guard";
-import { orderCompleteGuard } from "../../core/guards/order-complete-guard";
-import { emptyCartGuard } from "../../core/guards/empty-cart-guard";
+import { Route } from '@angular/router';
+import { authGuard } from '../../core/guards/auth-guard';
+import { emptyCartGuard } from '../../core/guards/empty-cart-guard';
+import { orderCompleteGuard } from '../../core/guards/order-complete-guard';
+import { CheckoutComponent } from './checkout.component';
+import { CheckoutSuccessComponent } from './checkout-success/checkout-success.component';
 
 export const checkoutRoutes: Route[] = [
-  { path: '', component: CheckoutComponent, canActivate: [authGuard, emptyCartGuard]},
-  { path: 'success', component: CheckoutSuccessComponent,
-    canActivate: [authGuard, orderCompleteGuard]},
+  { path: '', component: CheckoutComponent, canActivate: [authGuard, emptyCartGuard] },
+  {
+    path: 'success',
+    component: CheckoutSuccessComponent,
+    canActivate: [authGuard, orderCompleteGuard],
+  },
 ];

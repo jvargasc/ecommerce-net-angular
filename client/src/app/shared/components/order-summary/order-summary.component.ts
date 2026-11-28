@@ -1,14 +1,14 @@
+import { CurrencyPipe, Location } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { StripeService } from '../../../core/services/stripe.service';
+import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
-import { CartService } from '../../../core/services/cart.service';
-import { CurrencyPipe, Location, NgIf } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
-import { MatIcon } from '@angular/material/icon';
-import { FormsModule } from '@angular/forms';
+import { CartService } from '../../../core/services/cart.service';
+import { StripeService } from '../../../core/services/stripe.service';
 
 @Component({
   selector: 'app-order-summary',
@@ -20,10 +20,10 @@ import { FormsModule } from '@angular/forms';
     MatInput,
     CurrencyPipe,
     FormsModule,
-    MatIcon
+    MatIcon,
   ],
   templateUrl: './order-summary.component.html',
-  styleUrl: './order-summary.component.scss'
+  styleUrl: './order-summary.component.scss',
 })
 export class OrderSummaryComponent {
   cartService = inject(CartService);
@@ -34,7 +34,7 @@ export class OrderSummaryComponent {
   applyCouponCode() {
     if (!this.code) return;
     this.cartService.applyDiscount(this.code).subscribe({
-      next: async coupon  => {
+      next: async (coupon) => {
         const cart = this.cartService.cart();
         if (cart) {
           cart.coupon = coupon;
@@ -44,7 +44,7 @@ export class OrderSummaryComponent {
         if (this.location.path() === '/checkout') {
           await firstValueFrom(this.stripeService.createOrUpdatePaymentIntent());
         }
-      }
+      },
     });
   }
 
@@ -57,5 +57,4 @@ export class OrderSummaryComponent {
       await firstValueFrom(this.stripeService.createOrUpdatePaymentIntent());
     }
   }
-
 }
