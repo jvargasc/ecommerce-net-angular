@@ -1,0 +1,66 @@
+scripts/precommit/lib.sh
+  s_e052413adef24a::t_862ef38ae98758 1-8
+scripts/precommit/config.sh
+  s_e052413adef24a::t_0896b4b1d35f3d 1-17
+scripts/precommit/pre-commit.sh
+  s_e052413adef24a::t_049988a474c4ca 1-13
+.editorconfig
+  s_e052413adef24a::t_77ee285f1bb35d 1-34
+client/.husky/pre-commit
+  s_e052413adef24a::t_506a02424a8894 1
+client/biome.json
+  s_e052413adef24a::t_f02a50bb9cf47c 1-26
+scripts/precommit/be-format.sh
+  s_e052413adef24a::t_eb60fce40b8835 1-10
+Directory.Build.props
+  s_e052413adef24a::t_c502531b8f9d34 8-10
+  s_e052413adef24a::t_0418cf1677ea1f 1-7,11-21
+CLAUDE.md
+  s_e052413adef24a::t_d009539328c031 18
+  s_e052413adef24a::t_98dbac92029a35 13-14
+README.md
+  s_e052413adef24a::t_bbf801afff20e2 96
+  s_e052413adef24a::t_bff27b491d5f83 69-73
+  s_e052413adef24a::t_c2011fa27fd623 79
+  s_e052413adef24a::t_1291088be673f1 74
+scripts/test.sh
+  s_e052413adef24a::t_c536a5f5c3df58 43-45
+.gitattributes
+  s_e052413adef24a::t_0da7f859f36d2f 1-6
+.gitignore
+  s_e052413adef24a::t_1e877707828c60 439-442
+scripts/precommit/fe-lint.sh
+  s_e052413adef24a::t_a64ef0642425ab 1-12
+global.json
+  s_e052413adef24a::t_b1d3b733576d94 1-6
+client/package.json
+  s_e052413adef24a::t_aaafe16342dbbc 9-12,49,51
+.claude/skills/verify/SKILL.md
+  s_e052413adef24a::t_4378f27fbf181b 29-32,34
+  s_e052413adef24a::t_9d6a88ca175198 46
+scripts/test.ps1
+  s_e052413adef24a::t_580af06f030f90 44
+client/package-lock.json
+  s_e052413adef24a::t_2912a129fc6aca 26,32,34,1002-1164,6152-6167,10570-10572
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e3fe98982c14faffe0496d767aba2c11411c68c1",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_e052413adef24a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd764566-bb4e-440b-bf76-9cf4c476b096",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
