@@ -1,0 +1,12 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6a43a5b1e216e0f9000ab762a9d22a5062988da3",
+  "prompts": {},
+  "humans": {
+    "h_4f04f6910d9667": {
+      "author": "Juan Vargas <jvargasc@gmail.com>"
+    }
+  }
+}
